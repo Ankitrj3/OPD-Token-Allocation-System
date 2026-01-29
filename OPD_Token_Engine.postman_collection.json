@@ -1,0 +1,414 @@
+{
+    "info": {
+        "_postman_id": "847a957b-7d72-4d24-8f4b-57e7c9f4d1a5",
+        "name": "OPD Token Allocation Engine",
+        "description": "Postman collection for testing the Hospital OPD Token Allocation Engine backend.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "System",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/health",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API Info",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/info",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "info"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Doctors",
+            "item": [
+                {
+                    "name": "Create Doctor",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Dr. Priya Sharma\",\n    \"specialization\": \"General Medicine\",\n    \"registrationNumber\": \"MCI-12345\",\n    \"roomNumber\": \"OPD-101\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/doctors",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "doctors"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get All Doctors",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/doctors",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "doctors"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Doctor By ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/doctors/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "doctors",
+                                "1"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Availability",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/doctors/1/availability?available=true",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "doctors",
+                                "1",
+                                "availability"
+                            ],
+                            "query": [
+                                {
+                                    "key": "available",
+                                    "value": "true"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Time Slots",
+            "item": [
+                {
+                    "name": "Create Time Slot",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"doctorId\": 1,\n    \"date\": \"2024-01-30\",\n    \"startTime\": \"09:00\",\n    \"endTime\": \"10:00\",\n    \"maxCapacity\": 10,\n    \"reservedForWalkin\": 2,\n    \"reservedForEmergency\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/slots",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "slots"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Available Slots",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/slots/available?date=2024-01-30",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "slots",
+                                "available"
+                            ],
+                            "query": [
+                                {
+                                    "key": "date",
+                                    "value": "2024-01-30"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Mark Slot Delayed",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/slots/1/delay?minutes=15",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "slots",
+                                "1",
+                                "delay"
+                            ],
+                            "query": [
+                                {
+                                    "key": "minutes",
+                                    "value": "15"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Tokens",
+            "item": [
+                {
+                    "name": "Book Token (Online)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"timeSlotId\": 1,\n    \"patientName\": \"John Doe\",\n    \"patientPhone\": \"9876543210\",\n    \"patientAge\": 35,\n    \"source\": \"ONLINE_BOOKING\",\n    \"reasonForVisit\": \"Regular checkup\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/tokens/book",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "tokens",
+                                "book"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Book Emergency Token",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"timeSlotId\": 1,\n    \"patientName\": \"Emergency Patient\",\n    \"patientPhone\": \"9999999999\",\n    \"patientAge\": 50,\n    \"reasonForVisit\": \"Severe chest pain\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/tokens/emergency",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "tokens",
+                                "emergency"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Current Queue",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/tokens/slot/1/queue",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "tokens",
+                                "slot",
+                                "1",
+                                "queue"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Call Next Token",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/tokens/slot/1/call-next",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "tokens",
+                                "slot",
+                                "1",
+                                "call-next"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Complete Token",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/tokens/1/complete",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "tokens",
+                                "1",
+                                "complete"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Cancel Token",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/tokens/1/cancel?reason=Personal emergency",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "tokens",
+                                "1",
+                                "cancel"
+                            ],
+                            "query": [
+                                {
+                                    "key": "reason",
+                                    "value": "Personal emergency"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Simulation",
+            "item": [
+                {
+                    "name": "Run OPD Simulation",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/simulation/run",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "simulation",
+                                "run"
+                            ]
+                        },
+                        "description": "Trigger a complete 3-doctor OPD day simulation with concurrent bookings and emergency cases."
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080/api",
+            "type": "string"
+        }
+    ]
+}
